@@ -1,0 +1,204 @@
+{
+  "name": "docscope",
+  "displayName": "DocScope",
+  "description": "A focused VS Code explorer for your docs: view .md, .mermaid, .pdf and .csv files in one place.",
+  "version": "0.1.0",
+  "publisher": "docscope",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "markdown",
+    "mermaid",
+    "docs",
+    "preview",
+    "explorer",
+    "pdf",
+    "csv"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onWebviewPanel:docscope.preview"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "docscope",
+          "title": "DocScope",
+          "icon": "media/docscope.svg"
+        }
+      ]
+    },
+    "views": {
+      "docscope": [
+        {
+          "type": "webview",
+          "id": "docscope.files",
+          "name": "Docs",
+          "icon": "media/docscope.svg"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "docscope.refresh",
+        "title": "Refresh",
+        "category": "DocScope",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "docscope.search",
+        "title": "Search Docs",
+        "category": "DocScope",
+        "icon": "$(search)"
+      },
+      {
+        "command": "docscope.clearSearch",
+        "title": "Clear Search",
+        "category": "DocScope",
+        "icon": "$(clear-all)"
+      },
+      {
+        "command": "docscope.openPreview",
+        "title": "Open Preview",
+        "category": "DocScope",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "docscope.openSource",
+        "title": "Open Source File",
+        "category": "DocScope",
+        "icon": "$(go-to-file)"
+      },
+      {
+        "command": "docscope.revealInExplorer",
+        "title": "Reveal in Explorer",
+        "category": "DocScope"
+      },
+      {
+        "command": "docscope.copyPath",
+        "title": "Copy Relative Path",
+        "category": "DocScope"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "docscope.refresh",
+          "when": "view == docscope.files",
+          "group": "navigation@3"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "docscope.openSource",
+          "when": "activeWebviewPanelId == 'docscope.preview'",
+          "group": "navigation"
+        },
+        {
+          "command": "docscope.openPreview",
+          "when": "!activeWebviewPanelId && resourceExtname =~ /^\\.(md|markdown|mermaid|mmd|pdf|csv|tsv)$/",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "docscope.openSource",
+          "when": "activeWebviewPanelId == 'docscope.preview'"
+        },
+        {
+          "command": "docscope.openPreview",
+          "when": "resourceExtname =~ /^\\.(md|markdown|mermaid|mmd|pdf|csv|tsv)$/"
+        },
+        {
+          "command": "docscope.revealInExplorer",
+          "when": "false"
+        },
+        {
+          "command": "docscope.clearSearch",
+          "when": "docscope.searching"
+        },
+        {
+          "command": "docscope.copyPath",
+          "when": "false"
+        }
+      ],
+      "webview/context": [
+        {
+          "command": "docscope.openPreview",
+          "when": "webviewId == 'docscope.files' && webviewSection == 'doc'",
+          "group": "1_open@1"
+        },
+        {
+          "command": "docscope.openSource",
+          "when": "webviewId == 'docscope.files' && webviewSection == 'doc'",
+          "group": "1_open@2"
+        },
+        {
+          "command": "docscope.revealInExplorer",
+          "when": "webviewId == 'docscope.files' && webviewSection == 'doc'",
+          "group": "2_reveal@1"
+        },
+        {
+          "command": "docscope.copyPath",
+          "when": "webviewId == 'docscope.files' && webviewSection == 'doc'",
+          "group": "2_reveal@2"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "DocScope",
+      "properties": {
+        "docscope.exclude": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "**/node_modules/**",
+            "**/.git/**",
+            "**/dist/**",
+            "**/out/**",
+            "**/build/**",
+            "**/.venv/**",
+            "**/venv/**",
+            "**/.next/**",
+            "**/target/**"
+          ],
+          "description": "Glob patterns of files and folders DocScope should not list."
+        },
+        "docscope.openSourceBeside": {
+          "type": "boolean",
+          "default": false,
+          "description": "Open the original file beside the preview instead of in the same editor group."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "typecheck": "tsc --noEmit",
+    "install-ext": "bash scripts/install.sh",
+    "package": "npm run typecheck && npm run build -- --production && vsce package --allow-missing-repository"
+  },
+  "dependencies": {
+    "markdown-it": "^15.0.3"
+  },
+  "devDependencies": {
+    "@types/markdown-it": "^14.2.0",
+    "@types/node": "^20.19.43",
+    "@types/vscode": "~1.90.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "mermaid": "^12.4.1",
+    "pdfjs-dist": "^6.5.438",
+    "typescript": "^7.0.2"
+  }
+}

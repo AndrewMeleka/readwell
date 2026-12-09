@@ -1,0 +1,10 @@
+src/**
+node_modules/**
+.gitignore
+tsconfig.json
+esbuild.js
+**/*.map
+**/*.ts
+.vscode/**
+test-workspace/**
+scripts/**
