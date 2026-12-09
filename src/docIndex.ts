@@ -125,7 +125,7 @@ export class DocIndex {
     if (!vscode.workspace.workspaceFolders?.length) {
       return [];
     }
-    const excludes = vscode.workspace.getConfiguration('docscope').get<string[]>('exclude', []);
+    const excludes = vscode.workspace.getConfiguration('readwell').get<string[]>('exclude', []);
     const excludeGlob = excludes.length ? `{${excludes.join(',')}}` : null;
     const uris = await vscode.workspace.findFiles(DOC_GLOB, excludeGlob, 10000);
     const multiRoot = (vscode.workspace.workspaceFolders?.length ?? 0) > 1;

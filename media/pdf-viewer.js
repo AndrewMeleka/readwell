@@ -279,6 +279,14 @@ document.addEventListener('keydown', (e) => {
     case '-': case '_': zoomBy(1 / 1.2); break;
     case '0': setScale(1, 'manual'); break;
     case '1': fitWidth(); break;
+    // The scroller is not focusable, so the browser's own keyboard scrolling never reaches it.
+    case 'PageDown': scroller.scrollBy({ top: scroller.clientHeight * 0.9, behavior: 'smooth' }); break;
+    case 'PageUp': scroller.scrollBy({ top: -scroller.clientHeight * 0.9, behavior: 'smooth' }); break;
+    case ' ': scroller.scrollBy({ top: (e.shiftKey ? -0.9 : 0.9) * scroller.clientHeight, behavior: 'smooth' }); break;
+    case 'ArrowDown': scroller.scrollBy({ top: 60 }); break;
+    case 'ArrowUp': scroller.scrollBy({ top: -60 }); break;
+    case 'Home': scroller.scrollTo({ top: 0, behavior: 'smooth' }); break;
+    case 'End': scroller.scrollTo({ top: scroller.scrollHeight, behavior: 'smooth' }); break;
     default: return;
   }
   e.preventDefault();

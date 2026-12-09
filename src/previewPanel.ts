@@ -2,7 +2,7 @@ import * as vscode from 'vscode';
 import * as path from 'path';
 import { DocKind, docKindOf, escapeHtml, renderDoc } from './render';
 
-export const PREVIEW_VIEW_TYPE = 'docscope.preview';
+export const PREVIEW_VIEW_TYPE = 'readwell.preview';
 
 type WebviewMessage =
   | { type: 'openSource' }
@@ -13,7 +13,7 @@ export class PreviewPanel {
   private static readonly panels = new Map<string, PreviewPanel>();
   private static _active: PreviewPanel | undefined;
   private static readonly activeChanged = new vscode.EventEmitter<vscode.Uri | undefined>();
-  /** Fires when the focused DocScope preview changes (undefined when none is focused). */
+  /** Fires when the focused Readwell preview changes (undefined when none is focused). */
   static readonly onDidChangeActive = PreviewPanel.activeChanged.event;
 
   private static get active(): PreviewPanel | undefined {
@@ -31,7 +31,7 @@ export class PreviewPanel {
   private updateTimer: NodeJS.Timeout | undefined;
   private readonly kind: DocKind;
 
-  /** Open (or reveal) the DocScope preview for `uri`. */
+  /** Open (or reveal) the Readwell preview for `uri`. */
   static async show(extensionUri: vscode.Uri, uri: vscode.Uri, fragment?: string): Promise<void> {
     const existing = PreviewPanel.panels.get(uri.toString());
     if (existing) {
@@ -90,7 +90,8 @@ export class PreviewPanel {
     }
     return {
       enableScripts: true,
-      enableFindWidget: true,
+      // The CSV table has its own filter on Ctrl+F; VS Code's find widget would take that key first.
+      enableFindWidget: docKindOf(uri.path) !== 'csv',
       retainContextWhenHidden: true,
       localResourceRoots: roots,
     };
@@ -306,7 +307,7 @@ export async function openSource(uri: vscode.Uri, previewColumn?: vscode.ViewCol
     await vscode.commands.executeCommand('revealInExplorer', uri);
     return;
   }
-  const beside = vscode.workspace.getConfiguration('docscope').get<boolean>('openSourceBeside', false);
+  const beside = vscode.workspace.getConfiguration('readwell').get<boolean>('openSourceBeside', false);
   await vscode.window.showTextDocument(uri, {
     viewColumn: beside ? vscode.ViewColumn.Beside : previewColumn ?? vscode.ViewColumn.Active,
     preview: false,

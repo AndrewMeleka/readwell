@@ -9,3 +9,6 @@ esbuild.js
 test-workspace/**
 scripts/**
 .github/**
+images/*.svg
+images/*.gif
+*.vsix

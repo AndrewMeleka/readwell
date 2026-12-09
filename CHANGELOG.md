@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0
+
+- Renamed from DocScope to **Readwell** and published to the VS Code Marketplace. Settings are now `readwell.exclude` and `readwell.openSourceBeside`; copy over any values you set under the old `docscope.*` names.
+- New Marketplace icon and demo.
+- PDF preview: <kbd>PgUp</kbd>/<kbd>PgDn</kbd>, <kbd>Space</kbd>, arrow keys and <kbd>Home</kbd>/<kbd>End</kbd> now scroll the document.
+- CSV preview: <kbd>Ctrl+F</kbd> now focuses the table filter instead of opening VS Code's find box.
+
 ## 0.1.0
 
 - Activity Bar view listing every Markdown, Mermaid, PDF and CSV/TSV file in the workspace as a flat list, with folder chips, an inline search box (names, paths and contents) and keyboard navigation.

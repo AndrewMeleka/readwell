@@ -1,13 +1,22 @@
 {
-  "name": "docscope",
-  "displayName": "DocScope",
-  "description": "A focused VS Code explorer for your docs: view .md, .mermaid, .pdf and .csv files in one place.",
-  "version": "0.1.0",
-  "publisher": "docscope",
+  "name": "readwell",
+  "displayName": "Readwell",
+  "description": "Read your project's docs the way they're meant to be read: Markdown, Mermaid diagrams, PDFs and CSV tables in one searchable sidebar, previewed by default.",
+  "version": "0.2.0",
+  "publisher": "AndrewNageh",
   "license": "MIT",
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#1A365D",
+    "theme": "dark"
+  },
+  "homepage": "https://github.com/AndrewMeleka/readwell#readme",
+  "bugs": {
+    "url": "https://github.com/AndrewMeleka/readwell/issues"
+  },
   "repository": {
     "type": "git",
-    "url": "https://github.com/AndrewMeleka/docscope"
+    "url": "https://github.com/AndrewMeleka/readwell"
   },
   "engines": {
     "vscode": "^1.90.0"
@@ -19,147 +28,151 @@
   "keywords": [
     "markdown",
     "mermaid",
-    "docs",
-    "preview",
-    "explorer",
     "pdf",
-    "csv"
+    "csv",
+    "tsv",
+    "docs",
+    "documentation",
+    "preview",
+    "viewer",
+    "diagram",
+    "explorer"
   ],
   "main": "./dist/extension.js",
   "activationEvents": [
-    "onWebviewPanel:docscope.preview"
+    "onWebviewPanel:readwell.preview"
   ],
   "contributes": {
     "viewsContainers": {
       "activitybar": [
         {
-          "id": "docscope",
-          "title": "DocScope",
-          "icon": "media/docscope.svg"
+          "id": "readwell",
+          "title": "Readwell",
+          "icon": "media/readwell.svg"
         }
       ]
     },
     "views": {
-      "docscope": [
+      "readwell": [
         {
           "type": "webview",
-          "id": "docscope.files",
+          "id": "readwell.files",
           "name": "Docs",
-          "icon": "media/docscope.svg"
+          "icon": "media/readwell.svg"
         }
       ]
     },
     "commands": [
       {
-        "command": "docscope.refresh",
+        "command": "readwell.refresh",
         "title": "Refresh",
-        "category": "DocScope",
+        "category": "Readwell",
         "icon": "$(refresh)"
       },
       {
-        "command": "docscope.search",
+        "command": "readwell.search",
         "title": "Search Docs",
-        "category": "DocScope",
+        "category": "Readwell",
         "icon": "$(search)"
       },
       {
-        "command": "docscope.clearSearch",
+        "command": "readwell.clearSearch",
         "title": "Clear Search",
-        "category": "DocScope",
+        "category": "Readwell",
         "icon": "$(clear-all)"
       },
       {
-        "command": "docscope.openPreview",
+        "command": "readwell.openPreview",
         "title": "Open Preview",
-        "category": "DocScope",
+        "category": "Readwell",
         "icon": "$(open-preview)"
       },
       {
-        "command": "docscope.openSource",
+        "command": "readwell.openSource",
         "title": "Open Source File",
-        "category": "DocScope",
+        "category": "Readwell",
         "icon": "$(go-to-file)"
       },
       {
-        "command": "docscope.revealInExplorer",
+        "command": "readwell.revealInExplorer",
         "title": "Reveal in Explorer",
-        "category": "DocScope"
+        "category": "Readwell"
       },
       {
-        "command": "docscope.copyPath",
+        "command": "readwell.copyPath",
         "title": "Copy Relative Path",
-        "category": "DocScope"
+        "category": "Readwell"
       }
     ],
     "menus": {
       "view/title": [
         {
-          "command": "docscope.refresh",
-          "when": "view == docscope.files",
+          "command": "readwell.refresh",
+          "when": "view == readwell.files",
           "group": "navigation@3"
         }
       ],
       "editor/title": [
         {
-          "command": "docscope.openSource",
-          "when": "activeWebviewPanelId == 'docscope.preview'",
+          "command": "readwell.openSource",
+          "when": "activeWebviewPanelId == 'readwell.preview'",
           "group": "navigation"
         },
         {
-          "command": "docscope.openPreview",
+          "command": "readwell.openPreview",
           "when": "!activeWebviewPanelId && resourceExtname =~ /^\\.(md|markdown|mermaid|mmd|pdf|csv|tsv)$/",
           "group": "navigation"
         }
       ],
       "commandPalette": [
         {
-          "command": "docscope.openSource",
-          "when": "activeWebviewPanelId == 'docscope.preview'"
+          "command": "readwell.openSource",
+          "when": "activeWebviewPanelId == 'readwell.preview'"
         },
         {
-          "command": "docscope.openPreview",
+          "command": "readwell.openPreview",
           "when": "resourceExtname =~ /^\\.(md|markdown|mermaid|mmd|pdf|csv|tsv)$/"
         },
         {
-          "command": "docscope.revealInExplorer",
+          "command": "readwell.revealInExplorer",
           "when": "false"
         },
         {
-          "command": "docscope.clearSearch",
-          "when": "docscope.searching"
+          "command": "readwell.clearSearch",
+          "when": "readwell.searching"
         },
         {
-          "command": "docscope.copyPath",
+          "command": "readwell.copyPath",
           "when": "false"
         }
       ],
       "webview/context": [
         {
-          "command": "docscope.openPreview",
-          "when": "webviewId == 'docscope.files' && webviewSection == 'doc'",
+          "command": "readwell.openPreview",
+          "when": "webviewId == 'readwell.files' && webviewSection == 'doc'",
           "group": "1_open@1"
         },
         {
-          "command": "docscope.openSource",
-          "when": "webviewId == 'docscope.files' && webviewSection == 'doc'",
+          "command": "readwell.openSource",
+          "when": "webviewId == 'readwell.files' && webviewSection == 'doc'",
           "group": "1_open@2"
         },
         {
-          "command": "docscope.revealInExplorer",
-          "when": "webviewId == 'docscope.files' && webviewSection == 'doc'",
+          "command": "readwell.revealInExplorer",
+          "when": "webviewId == 'readwell.files' && webviewSection == 'doc'",
           "group": "2_reveal@1"
         },
         {
-          "command": "docscope.copyPath",
-          "when": "webviewId == 'docscope.files' && webviewSection == 'doc'",
+          "command": "readwell.copyPath",
+          "when": "webviewId == 'readwell.files' && webviewSection == 'doc'",
           "group": "2_reveal@2"
         }
       ]
     },
     "configuration": {
-      "title": "DocScope",
+      "title": "Readwell",
       "properties": {
-        "docscope.exclude": {
+        "readwell.exclude": {
           "type": "array",
           "items": {
             "type": "string"
@@ -175,9 +188,9 @@
             "**/.next/**",
             "**/target/**"
           ],
-          "description": "Glob patterns of files and folders DocScope should not list."
+          "description": "Glob patterns of files and folders Readwell should not list."
         },
-        "docscope.openSourceBeside": {
+        "readwell.openSourceBeside": {
           "type": "boolean",
           "default": false,
           "description": "Open the original file beside the preview instead of in the same editor group."

@@ -56,39 +56,39 @@ export function activate(context: vscode.ExtensionContext): void {
     }),
     vscode.workspace.onDidChangeWorkspaceFolders(() => index.refresh()),
     vscode.workspace.onDidChangeConfiguration((e) => {
-      if (e.affectsConfiguration('docscope.exclude')) {
+      if (e.affectsConfiguration('readwell.exclude')) {
         index.refresh();
       }
     }),
 
-    vscode.commands.registerCommand('docscope.refresh', () => index.refresh()),
-    vscode.commands.registerCommand('docscope.search', () => docsView.focusSearch()),
-    vscode.commands.registerCommand('docscope.clearSearch', () => docsView.clearSearch()),
+    vscode.commands.registerCommand('readwell.refresh', () => index.refresh()),
+    vscode.commands.registerCommand('readwell.search', () => docsView.focusSearch()),
+    vscode.commands.registerCommand('readwell.clearSearch', () => docsView.clearSearch()),
 
-    vscode.commands.registerCommand('docscope.openPreview', async (arg?: unknown) => {
+    vscode.commands.registerCommand('readwell.openPreview', async (arg?: unknown) => {
       const uri = resolveUri(arg);
       if (!uri || !docKindOf(uri.path)) {
-        vscode.window.showInformationMessage('DocScope: open a Markdown or Mermaid file first.');
+        vscode.window.showInformationMessage('Readwell: open a Markdown or Mermaid file first.');
         return;
       }
       await PreviewPanel.show(context.extensionUri, uri);
     }),
 
-    vscode.commands.registerCommand('docscope.openSource', async (arg?: unknown) => {
+    vscode.commands.registerCommand('readwell.openSource', async (arg?: unknown) => {
       const uri = resolveUri(arg);
       if (uri) {
         await openSource(uri);
       }
     }),
 
-    vscode.commands.registerCommand('docscope.revealInExplorer', async (arg?: unknown) => {
+    vscode.commands.registerCommand('readwell.revealInExplorer', async (arg?: unknown) => {
       const uri = resolveUri(arg);
       if (uri) {
         await vscode.commands.executeCommand('revealInExplorer', uri);
       }
     }),
 
-    vscode.commands.registerCommand('docscope.copyPath', async (arg?: unknown) => {
+    vscode.commands.registerCommand('readwell.copyPath', async (arg?: unknown) => {
       const uri = resolveUri(arg);
       if (uri) {
         await vscode.env.clipboard.writeText(vscode.workspace.asRelativePath(uri));

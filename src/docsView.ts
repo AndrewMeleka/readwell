@@ -2,7 +2,7 @@ import * as vscode from 'vscode';
 import { DocIndex } from './docIndex';
 import { makeNonce } from './previewPanel';
 
-export const DOCS_VIEW_ID = 'docscope.files';
+export const DOCS_VIEW_ID = 'readwell.files';
 
 type ListMessage =
   | { type: 'ready' }
@@ -10,7 +10,7 @@ type ListMessage =
   | { type: 'open'; uri: string }
   | { type: 'openSource'; uri: string };
 
-/** The DocScope sidebar: a search box plus a flat list of docs, rendered as a webview. */
+/** The Readwell sidebar: a search box plus a flat list of docs, rendered as a webview. */
 export class DocsView implements vscode.WebviewViewProvider, vscode.Disposable {
   private view: vscode.WebviewView | undefined;
   private query = '';
@@ -67,7 +67,7 @@ export class DocsView implements vscode.WebviewViewProvider, vscode.Disposable {
       return; // a newer search superseded this one
     }
     this.view.webview.postMessage({ type: 'results', seq, ...result, active: this.activeUri });
-    vscode.commands.executeCommand('setContext', 'docscope.searching', query.length > 0);
+    vscode.commands.executeCommand('setContext', 'readwell.searching', query.length > 0);
     this.view.description = query ? `${result.entries.length} of ${result.total}` : result.total ? `${result.total} docs` : undefined;
   }
 
@@ -82,10 +82,10 @@ export class DocsView implements vscode.WebviewViewProvider, vscode.Disposable {
         await this.sendResults(message.seq);
         break;
       case 'open':
-        await vscode.commands.executeCommand('docscope.openPreview', vscode.Uri.parse(message.uri));
+        await vscode.commands.executeCommand('readwell.openPreview', vscode.Uri.parse(message.uri));
         break;
       case 'openSource':
-        await vscode.commands.executeCommand('docscope.openSource', vscode.Uri.parse(message.uri));
+        await vscode.commands.executeCommand('readwell.openSource', vscode.Uri.parse(message.uri));
         break;
     }
   }

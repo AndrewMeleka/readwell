@@ -3,7 +3,7 @@
 # Handles both desktop VS Code (`code` CLI) and VS Code Remote-SSH servers (~/.vscode-server).
 set -euo pipefail
 cd "$(dirname "$0")/.."
-VSIX="$(ls -t docscope-*.vsix | head -1)"
+VSIX="$(ls -t readwell-*.vsix | head -1)"
 HOSTS=("$@"); [ ${#HOSTS[@]} -eq 0 ] && HOSTS=(astra monster)
 
 remote_install='
