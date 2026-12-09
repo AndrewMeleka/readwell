@@ -2,7 +2,7 @@
   "name": "readwell",
   "displayName": "Readwell",
   "description": "Read your project's docs the way they're meant to be read: Markdown, Mermaid diagrams, PDFs and CSV tables in one searchable sidebar, previewed by default.",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "publisher": "AndrewNageh",
   "license": "MIT",
   "icon": "images/icon.png",

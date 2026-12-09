@@ -1,23 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
   <!-- Palette: #FFF3E7 cream, #EECAC1 blush, #527553 sage, #3C4D3E deep green -->
+  <!-- Same glyph as the Activity Bar icon (media/readwell.svg): a document with a magnifier. -->
   <rect x="8" y="8" width="240" height="240" rx="56" fill="#3C4D3E"/>
-  <!-- shelf -->
-  <rect x="34" y="190" width="188" height="10" rx="5" fill="#FFF3E7"/>
-  <!-- book 1: blush -->
-  <rect x="44" y="76" width="34" height="114" rx="7" fill="#EECAC1"/>
-  <rect x="44" y="96" width="34" height="7" fill="#3C4D3E" opacity=".22"/>
-  <rect x="44" y="164" width="34" height="7" fill="#3C4D3E" opacity=".22"/>
-  <!-- book 2: cream, tallest -->
-  <rect x="84" y="52" width="42" height="138" rx="7" fill="#FFF3E7"/>
-  <rect x="95" y="74" width="20" height="30" rx="4" fill="#527553"/>
-  <rect x="84" y="166" width="42" height="7" fill="#EECAC1"/>
-  <!-- book 3: sage -->
-  <rect x="132" y="90" width="30" height="100" rx="7" fill="#527553"/>
-  <rect x="132" y="106" width="30" height="5" fill="#FFF3E7" opacity=".85"/>
-  <rect x="132" y="116" width="30" height="5" fill="#FFF3E7" opacity=".85"/>
-  <!-- book 4: blush, leaning on book 3, resting on its bottom-right corner -->
-  <g transform="rotate(-12 213 190)">
-    <rect x="183" y="88" width="30" height="102" rx="7" fill="#EECAC1"/>
-    <rect x="183" y="164" width="30" height="7" fill="#3C4D3E" opacity=".22"/>
-  </g>
+  <!-- page with folded corner -->
+  <path d="M74 44 H142 L186 88 V198 a14 14 0 0 1 -14 14 H74 a14 14 0 0 1 -14 -14 V58 a14 14 0 0 1 14 -14 Z" fill="#FFF3E7"/>
+  <path d="M142 44 V76 a12 12 0 0 0 12 12 H186 Z" fill="#EECAC1"/>
+  <!-- text lines -->
+  <rect x="82" y="112" width="64" height="11" rx="5.5" fill="#527553"/>
+  <rect x="82" y="136" width="44" height="11" rx="5.5" fill="#527553"/>
+  <rect x="82" y="160" width="30" height="11" rx="5.5" fill="#527553"/>
+  <!-- magnifier -->
+  <circle cx="160" cy="166" r="36" fill="#3C4D3E"/>
+  <circle cx="160" cy="166" r="26" fill="#527553" stroke="#EECAC1" stroke-width="12"/>
+  <path d="M182 188 L206 212" stroke="#EECAC1" stroke-width="16" stroke-linecap="round"/>
 </svg>

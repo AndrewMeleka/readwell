@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2
+
+- Icon is now a document with a magnifier, the same symbol as the Activity Bar icon, in the cream, blush and green palette. The Activity Bar icon is back to its original design.
+
 ## 0.2.1
 
 - New icon: a shelf of books in a cream, blush and green palette. The Activity Bar icon matches it.
