@@ -1,31 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#2B6CB0"/>
-      <stop offset="1" stop-color="#1A365D"/>
-    </linearGradient>
-    <linearGradient id="pg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#FFFFFF"/>
-      <stop offset="1" stop-color="#E2ECF7"/>
-    </linearGradient>
-  </defs>
-  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#bg)"/>
-  <!-- open book -->
-  <path d="M128 78 C104 64 72 60 44 66 V186 C72 180 104 184 128 198 Z" fill="url(#pg)"/>
-  <path d="M128 78 C152 64 184 60 212 66 V186 C184 180 152 184 128 198 Z" fill="url(#pg)"/>
-  <path d="M128 78 V198" stroke="#1A365D" stroke-opacity=".35" stroke-width="4"/>
-  <!-- text lines, left page -->
-  <g stroke="#2B6CB0" stroke-width="7" stroke-linecap="round" opacity=".55">
-    <path d="M64 96 Q86 92 108 98"/>
-    <path d="M64 118 Q86 114 108 120"/>
-    <path d="M64 140 Q80 137 96 141"/>
-  </g>
-  <!-- diagram on right page -->
-  <g fill="none" stroke="#2B6CB0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="150" y="90" width="24" height="18" rx="4" fill="#F6AD55" stroke="none"/>
-    <rect x="178" y="134" width="22" height="18" rx="4" fill="#68D391" stroke="none"/>
-    <rect x="146" y="148" width="22" height="18" rx="4" fill="#63B3ED" stroke="none"/>
-    <path d="M162 108 V120 H189 V134" opacity=".7"/>
-    <path d="M162 120 V148" opacity=".7"/>
+  <!-- Palette: #FFF3E7 cream, #EECAC1 blush, #527553 sage, #3C4D3E deep green -->
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="#3C4D3E"/>
+  <!-- shelf -->
+  <rect x="34" y="190" width="188" height="10" rx="5" fill="#FFF3E7"/>
+  <!-- book 1: blush -->
+  <rect x="44" y="76" width="34" height="114" rx="7" fill="#EECAC1"/>
+  <rect x="44" y="96" width="34" height="7" fill="#3C4D3E" opacity=".22"/>
+  <rect x="44" y="164" width="34" height="7" fill="#3C4D3E" opacity=".22"/>
+  <!-- book 2: cream, tallest -->
+  <rect x="84" y="52" width="42" height="138" rx="7" fill="#FFF3E7"/>
+  <rect x="95" y="74" width="20" height="30" rx="4" fill="#527553"/>
+  <rect x="84" y="166" width="42" height="7" fill="#EECAC1"/>
+  <!-- book 3: sage -->
+  <rect x="132" y="90" width="30" height="100" rx="7" fill="#527553"/>
+  <rect x="132" y="106" width="30" height="5" fill="#FFF3E7" opacity=".85"/>
+  <rect x="132" y="116" width="30" height="5" fill="#FFF3E7" opacity=".85"/>
+  <!-- book 4: blush, leaning on book 3, resting on its bottom-right corner -->
+  <g transform="rotate(-12 213 190)">
+    <rect x="183" y="88" width="30" height="102" rx="7" fill="#EECAC1"/>
+    <rect x="183" y="164" width="30" height="7" fill="#3C4D3E" opacity=".22"/>
   </g>
 </svg>

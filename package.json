@@ -2,12 +2,12 @@
   "name": "readwell",
   "displayName": "Readwell",
   "description": "Read your project's docs the way they're meant to be read: Markdown, Mermaid diagrams, PDFs and CSV tables in one searchable sidebar, previewed by default.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "publisher": "AndrewNageh",
   "license": "MIT",
   "icon": "images/icon.png",
   "galleryBanner": {
-    "color": "#1A365D",
+    "color": "#3C4D3E",
     "theme": "dark"
   },
   "homepage": "https://github.com/AndrewMeleka/readwell#readme",

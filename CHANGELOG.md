@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- New icon: a shelf of books in a cream, blush and green palette. The Activity Bar icon matches it.
+
 ## 0.2.0
 
 - Renamed from DocScope to **Readwell** and published to the VS Code Marketplace. Settings are now `readwell.exclude` and `readwell.openSourceBeside`; copy over any values you set under the old `docscope.*` names.

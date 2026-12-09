@@ -43,7 +43,7 @@ npm install
 npm run build        # bundle to dist/, copy mermaid to media/vendor/
 npm run watch        # rebuild on change
 npm run package      # typecheck + production build + readwell-<version>.vsix
-code --install-extension readwell-0.2.0.vsix
+code --install-extension readwell-0.2.1.vsix
 ```
 
 Press <kbd>F5</kbd> in VS Code with this folder open to run an Extension Development Host.
