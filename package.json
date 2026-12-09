@@ -5,6 +5,10 @@
   "version": "0.1.0",
   "publisher": "docscope",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AndrewMeleka/docscope"
+  },
   "engines": {
     "vscode": "^1.90.0"
   },
@@ -186,7 +190,7 @@
     "watch": "node esbuild.js --watch",
     "typecheck": "tsc --noEmit",
     "install-ext": "bash scripts/install.sh",
-    "package": "npm run typecheck && npm run build -- --production && vsce package --allow-missing-repository"
+    "package": "npm run typecheck && npm run build -- --production && vsce package"
   },
   "dependencies": {
     "markdown-it": "^15.0.3"

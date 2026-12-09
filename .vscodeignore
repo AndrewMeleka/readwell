@@ -8,3 +8,4 @@ esbuild.js
 .vscode/**
 test-workspace/**
 scripts/**
+.github/**
